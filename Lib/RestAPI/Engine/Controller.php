@@ -31,7 +31,7 @@ use MikoPBX\PBXCoreREST\Controllers\BaseRestController;
 #[ApiResource(
     path: '/pbxcore/api/v3/module-phrase-studio/engine',
     tags: ['Module Phrase Studio - Engine'],
-    description: 'Manage the Piper TTS engine binary on the PBX',
+    description: 'rest_phrase_studio_engine_ResourceDescription',
     processor: Processor::class
 )]
 #[HttpMapping(
@@ -58,9 +58,9 @@ class Controller extends BaseRestController
         description: 'rest_phrase_studio_engine_GetRecordDesc',
         operationId: 'getPhraseStudioEngineStatus'
     )]
-    #[ApiResponse(200, 'rest_response_200_record')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(200, 'rest_response_200_status')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function getList(): void {}
 
     /**
@@ -71,10 +71,10 @@ class Controller extends BaseRestController
         description: 'rest_phrase_studio_engine_InstallDesc',
         operationId: 'installPhraseStudioEngine'
     )]
-    #[ApiResponse(200, 'rest_response_200_record')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(409, 'rest_response_409')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(200, 'rest_response_200_updated')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(409, 'rest_response_409_conflict')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function install(): void {}
 
     /**
@@ -85,8 +85,8 @@ class Controller extends BaseRestController
         description: 'rest_phrase_studio_engine_DeleteDesc',
         operationId: 'deletePhraseStudioEngine'
     )]
-    #[ApiResponse(200, 'rest_response_200_delete')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(200, 'rest_response_200_deleted')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function delete(): void {}
 }

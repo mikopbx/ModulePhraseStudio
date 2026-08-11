@@ -9,8 +9,66 @@ declare(strict_types=1);
 
 return [
     // Module metadata (shown in marketplace)
+    'AdditionalMenuItemModulePhraseStudio' => 'Студия фраз (TTS)',
     'BreadcrumbModulePhraseStudio'        => 'Студия фраз (TTS)',
     'SubHeaderModulePhraseStudio'         => 'Генерация голосовых фраз через Piper TTS прямо на сервере MikoPBX.',
+
+    // Теги и описания ресурсов REST API
+    'rest_tag_ModulePhraseStudioEngine'               => 'Студия фраз — Движок',
+    'rest_tag_ModulePhraseStudioPhrases'              => 'Студия фраз — Фразы',
+    'rest_tag_ModulePhraseStudioVoices'               => 'Студия фраз — Голоса',
+    'rest_phrase_studio_engine_ResourceDescription'   => 'Установка, обновление, проверка и удаление движка Piper TTS.',
+    'rest_phrase_studio_phrases_ResourceDescription'  => 'Генерация и управление кэшированными голосовыми фразами.',
+    'rest_phrase_studio_voices_ResourceDescription'   => 'Просмотр, установка и удаление голосовых моделей Piper.',
+
+    // Операции REST API
+    'rest_phrase_studio_engine_GetRecord'             => 'Получить состояние движка',
+    'rest_phrase_studio_engine_GetRecordDesc'         => 'Возвращает состояние установки, версию и путь к исполняемому файлу Piper.',
+    'rest_phrase_studio_engine_Install'               => 'Установить или обновить движок',
+    'rest_phrase_studio_engine_InstallDesc'           => 'Скачивает и устанавливает бинарный файл Piper для текущей архитектуры системы.',
+    'rest_phrase_studio_engine_Delete'                => 'Удалить движок',
+    'rest_phrase_studio_engine_DeleteDesc'            => 'Удаляет установленный бинарный файл Piper с АТС.',
+    'rest_phrase_studio_phrases_GetList'              => 'Получить сгенерированные фразы',
+    'rest_phrase_studio_phrases_GetListDesc'          => 'Возвращает историю генерации фраз.',
+    'rest_phrase_studio_phrases_Generate'             => 'Сгенерировать фразу',
+    'rest_phrase_studio_phrases_GenerateDesc'         => 'Синтезирует текст установленным голосом Piper и сохраняет полученное аудио в кэше.',
+    'rest_phrase_studio_phrases_Download'             => 'Скачать фразу',
+    'rest_phrase_studio_phrases_DownloadDesc'         => 'Скачивает сгенерированную фразу в формате WAV.',
+    'rest_phrase_studio_phrases_PromoteToTmp'         => 'Добавить фразу в звуковые файлы АТС',
+    'rest_phrase_studio_phrases_PromoteToTmpDesc'     => 'Преобразует кэшированную фразу в форматы АТС и сохраняет её в выбранной категории звуков.',
+    'rest_phrase_studio_phrases_Delete'               => 'Удалить фразу',
+    'rest_phrase_studio_phrases_DeleteDesc'           => 'Удаляет сгенерированную фразу и её кэшированный аудиофайл.',
+    'rest_phrase_studio_voices_GetList'               => 'Получить каталог голосов',
+    'rest_phrase_studio_voices_GetListDesc'           => 'Возвращает доступные голоса Piper и состояние их установки.',
+    'rest_phrase_studio_voices_Install'               => 'Установить голос',
+    'rest_phrase_studio_voices_InstallDesc'           => 'Ставит выбранную модель голоса Piper в очередь на фоновую загрузку.',
+    'rest_phrase_studio_voices_InstallAccepted'       => 'Установка голоса поставлена в очередь',
+    'rest_phrase_studio_voices_Delete'                => 'Удалить голос',
+    'rest_phrase_studio_voices_DeleteDesc'            => 'Удаляет установленную модель голоса Piper с АТС.',
+
+    // Параметры REST API
+    'rest_param_phrase_studio_text'                   => 'Текст для синтеза.',
+    'rest_param_phrase_studio_voice_id'               => 'Идентификатор голоса Piper.',
+    'rest_param_phrase_studio_sample_rate'            => 'Частота дискретизации результата: исходная или телефонная.',
+    'rest_param_phrase_studio_language'               => 'Фильтр голосов по коду языка.',
+    'rest_param_phrase_studio_installed_only'         => 'Возвращать только установленные голоса.',
+
+    // Поля схем REST API
+    'rest_schema_phrase_studio_engine_id'             => 'Идентификатор движка Piper.',
+    'rest_schema_phrase_studio_engine_installed'      => 'Установлен ли движок Piper.',
+    'rest_schema_phrase_studio_engine_version'        => 'Версия установленного движка Piper.',
+    'rest_schema_phrase_studio_engine_binary_path'    => 'Абсолютный путь к исполняемому файлу Piper.',
+    'rest_schema_phrase_studio_phrase_id'             => 'Уникальный идентификатор фразы.',
+    'rest_schema_phrase_studio_cache_key'             => 'Ключ кэша, вычисленный из текста, голоса и частоты дискретизации.',
+    'rest_schema_phrase_studio_cached'                => 'Получен ли ответ из кэша фраз.',
+    'rest_schema_phrase_studio_duration_ms'           => 'Длительность фразы в миллисекундах.',
+    'rest_schema_phrase_studio_phrase_size_bytes'     => 'Размер аудиофайла фразы в байтах.',
+    'rest_schema_phrase_studio_created_at'            => 'Время создания фразы в формате Unix timestamp.',
+    'rest_schema_phrase_studio_voice_name'            => 'Понятное пользователю имя голоса.',
+    'rest_schema_phrase_studio_voice_quality'         => 'Уровень качества голоса Piper.',
+    'rest_schema_phrase_studio_voice_sample_rate'     => 'Исходная частота дискретизации голоса в герцах.',
+    'rest_schema_phrase_studio_voice_installed'       => 'Установлена ли модель голоса.',
+    'rest_schema_phrase_studio_voice_size_bytes'      => 'Размер установленной модели голоса в байтах.',
 
     // Tabs
     'module_phrase_studio_TabStudio'      => 'Студия',
