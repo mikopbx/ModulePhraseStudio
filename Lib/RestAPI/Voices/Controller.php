@@ -32,7 +32,7 @@ use MikoPBX\PBXCoreREST\Controllers\BaseRestController;
 #[ApiResource(
     path: '/pbxcore/api/v3/module-phrase-studio/voices',
     tags: ['Module Phrase Studio - Voices'],
-    description: 'Manage Piper voice models on the PBX',
+    description: 'rest_phrase_studio_voices_ResourceDescription',
     processor: Processor::class
 )]
 #[HttpMapping(
@@ -62,8 +62,8 @@ class Controller extends BaseRestController
     #[ApiParameterRef('language', dataStructure: DataStructure::class, required: false)]
     #[ApiParameterRef('installed_only', dataStructure: DataStructure::class, required: false)]
     #[ApiResponse(200, 'rest_response_200_list')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function getList(): void {}
 
     /**
@@ -75,11 +75,11 @@ class Controller extends BaseRestController
         operationId: 'installPhraseStudioVoice'
     )]
     #[ApiParameterRef('voice_id', dataStructure: DataStructure::class, required: true)]
-    #[ApiResponse(200, 'rest_response_200_record')]
-    #[ApiResponse(400, 'rest_response_400')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(404, 'rest_response_404')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(202, 'rest_phrase_studio_voices_InstallAccepted')]
+    #[ApiResponse(400, 'rest_response_400_bad_request')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(404, 'rest_response_404_not_found')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function install(): void {}
 
     /**
@@ -90,9 +90,9 @@ class Controller extends BaseRestController
         description: 'rest_phrase_studio_voices_DeleteDesc',
         operationId: 'deletePhraseStudioVoice'
     )]
-    #[ApiResponse(200, 'rest_response_200_delete')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(404, 'rest_response_404')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(200, 'rest_response_200_deleted')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(404, 'rest_response_404_not_found')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function delete(): void {}
 }

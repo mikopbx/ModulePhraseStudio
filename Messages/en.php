@@ -9,8 +9,66 @@ declare(strict_types=1);
 
 return [
     // Module metadata
+    'AdditionalMenuItemModulePhraseStudio' => 'Phrase Studio (TTS)',
     'BreadcrumbModulePhraseStudio'        => 'Phrase Studio (TTS)',
     'SubHeaderModulePhraseStudio'         => 'Generate voice phrases with Piper TTS directly on the MikoPBX server.',
+
+    // REST API tags and resource descriptions
+    'rest_tag_ModulePhraseStudioEngine'               => 'Phrase Studio - Engine',
+    'rest_tag_ModulePhraseStudioPhrases'              => 'Phrase Studio - Phrases',
+    'rest_tag_ModulePhraseStudioVoices'               => 'Phrase Studio - Voices',
+    'rest_phrase_studio_engine_ResourceDescription'   => 'Install, update, inspect, and remove the Piper TTS engine.',
+    'rest_phrase_studio_phrases_ResourceDescription'  => 'Generate and manage cached TTS phrases.',
+    'rest_phrase_studio_voices_ResourceDescription'   => 'Browse, install, and remove Piper voice models.',
+
+    // REST API operations
+    'rest_phrase_studio_engine_GetRecord'             => 'Get engine status',
+    'rest_phrase_studio_engine_GetRecordDesc'         => 'Returns the Piper installation status, version, and binary path.',
+    'rest_phrase_studio_engine_Install'               => 'Install or update the engine',
+    'rest_phrase_studio_engine_InstallDesc'           => 'Downloads and installs the Piper binary for the current system architecture.',
+    'rest_phrase_studio_engine_Delete'                => 'Remove the engine',
+    'rest_phrase_studio_engine_DeleteDesc'            => 'Removes the installed Piper binary from the PBX.',
+    'rest_phrase_studio_phrases_GetList'              => 'Get generated phrases',
+    'rest_phrase_studio_phrases_GetListDesc'          => 'Returns the phrase generation history.',
+    'rest_phrase_studio_phrases_Generate'             => 'Generate a phrase',
+    'rest_phrase_studio_phrases_GenerateDesc'         => 'Synthesizes text with an installed Piper voice and caches the resulting audio.',
+    'rest_phrase_studio_phrases_Download'             => 'Download a phrase',
+    'rest_phrase_studio_phrases_DownloadDesc'         => 'Downloads the generated phrase as a WAV file.',
+    'rest_phrase_studio_phrases_PromoteToTmp'         => 'Add phrase to PBX sound files',
+    'rest_phrase_studio_phrases_PromoteToTmpDesc'     => 'Converts a cached phrase to PBX audio formats and stores it in the selected sound category.',
+    'rest_phrase_studio_phrases_Delete'               => 'Delete a phrase',
+    'rest_phrase_studio_phrases_DeleteDesc'           => 'Deletes a generated phrase and its cached audio file.',
+    'rest_phrase_studio_voices_GetList'               => 'Get voice catalog',
+    'rest_phrase_studio_voices_GetListDesc'           => 'Returns available Piper voices and their installation status.',
+    'rest_phrase_studio_voices_Install'               => 'Install a voice',
+    'rest_phrase_studio_voices_InstallDesc'           => 'Queues the selected Piper voice model for background download.',
+    'rest_phrase_studio_voices_InstallAccepted'       => 'Voice installation queued',
+    'rest_phrase_studio_voices_Delete'                => 'Remove a voice',
+    'rest_phrase_studio_voices_DeleteDesc'            => 'Removes an installed Piper voice model from the PBX.',
+
+    // REST API parameters
+    'rest_param_phrase_studio_text'                   => 'Text to synthesize.',
+    'rest_param_phrase_studio_voice_id'               => 'Piper voice identifier.',
+    'rest_param_phrase_studio_sample_rate'            => 'Output sample rate: native or telephony.',
+    'rest_param_phrase_studio_language'               => 'Filter voices by language code.',
+    'rest_param_phrase_studio_installed_only'         => 'Return only installed voices.',
+
+    // REST API schema fields
+    'rest_schema_phrase_studio_engine_id'             => 'Piper engine identifier.',
+    'rest_schema_phrase_studio_engine_installed'      => 'Whether the Piper engine is installed.',
+    'rest_schema_phrase_studio_engine_version'        => 'Installed Piper engine version.',
+    'rest_schema_phrase_studio_engine_binary_path'    => 'Absolute path to the Piper executable.',
+    'rest_schema_phrase_studio_phrase_id'             => 'Unique phrase identifier.',
+    'rest_schema_phrase_studio_cache_key'             => 'Cache key derived from text, voice, and sample rate.',
+    'rest_schema_phrase_studio_cached'                => 'Whether the response was served from the phrase cache.',
+    'rest_schema_phrase_studio_duration_ms'           => 'Phrase duration in milliseconds.',
+    'rest_schema_phrase_studio_phrase_size_bytes'     => 'Phrase audio size in bytes.',
+    'rest_schema_phrase_studio_created_at'            => 'Phrase creation time as a Unix timestamp.',
+    'rest_schema_phrase_studio_voice_name'            => 'Human-readable voice name.',
+    'rest_schema_phrase_studio_voice_quality'         => 'Piper voice quality level.',
+    'rest_schema_phrase_studio_voice_sample_rate'     => 'Native voice sample rate in hertz.',
+    'rest_schema_phrase_studio_voice_installed'       => 'Whether the voice model is installed.',
+    'rest_schema_phrase_studio_voice_size_bytes'      => 'Installed voice model size in bytes.',
 
     // Tabs
     'module_phrase_studio_TabStudio'      => 'Studio',

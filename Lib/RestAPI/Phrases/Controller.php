@@ -33,7 +33,7 @@ use MikoPBX\PBXCoreREST\Controllers\BaseRestController;
 #[ApiResource(
     path: '/pbxcore/api/v3/module-phrase-studio/phrases',
     tags: ['Module Phrase Studio - Phrases'],
-    description: 'Generate and manage TTS phrases',
+    description: 'rest_phrase_studio_phrases_ResourceDescription',
     processor: Processor::class
 )]
 #[HttpMapping(
@@ -62,8 +62,8 @@ class Controller extends BaseRestController
         operationId: 'getPhraseStudioPhrasesList'
     )]
     #[ApiResponse(200, 'rest_response_200_list')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function getList(): void {}
 
     /**
@@ -77,12 +77,12 @@ class Controller extends BaseRestController
     #[ApiParameterRef('text',        dataStructure: DataStructure::class, required: true)]
     #[ApiParameterRef('voice_id',    dataStructure: DataStructure::class, required: true)]
     #[ApiParameterRef('sample_rate', dataStructure: DataStructure::class, required: false)]
-    #[ApiResponse(200, 'rest_response_200_record')]
-    #[ApiResponse(400, 'rest_response_400')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(409, 'rest_response_409')]
-    #[ApiResponse(500, 'rest_response_500')]
-    public function generate(): void {}
+    #[ApiResponse(200, 'rest_response_200_generated')]
+    #[ApiResponse(400, 'rest_response_400_bad_request')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(409, 'rest_response_409_conflict')]
+    #[ApiResponse(500, 'rest_response_500_error')]
+    public function create(): void {}
 
     /**
      * @route GET /pbxcore/api/v3/module-phrase-studio/phrases/{id}:download
@@ -93,9 +93,9 @@ class Controller extends BaseRestController
         operationId: 'downloadPhraseStudioPhrase'
     )]
     #[ApiResponse(200, 'rest_response_200_file_download')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(404, 'rest_response_404')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(404, 'rest_response_404_not_found')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function download(): void {}
 
     /**
@@ -110,10 +110,10 @@ class Controller extends BaseRestController
         description: 'rest_phrase_studio_phrases_PromoteToTmpDesc',
         operationId: 'promotePhraseStudioPhraseToTmp'
     )]
-    #[ApiResponse(200, 'rest_response_200_record')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(404, 'rest_response_404')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(200, 'rest_response_200_converted')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(404, 'rest_response_404_not_found')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function promoteToTmp(): void {}
 
     /**
@@ -124,9 +124,9 @@ class Controller extends BaseRestController
         description: 'rest_phrase_studio_phrases_DeleteDesc',
         operationId: 'deletePhraseStudioPhrase'
     )]
-    #[ApiResponse(200, 'rest_response_200_delete')]
-    #[ApiResponse(401, 'rest_response_401')]
-    #[ApiResponse(404, 'rest_response_404')]
-    #[ApiResponse(500, 'rest_response_500')]
+    #[ApiResponse(200, 'rest_response_200_deleted')]
+    #[ApiResponse(401, 'rest_response_401_unauthorized')]
+    #[ApiResponse(404, 'rest_response_404_not_found')]
+    #[ApiResponse(500, 'rest_response_500_error')]
     public function delete(): void {}
 }
